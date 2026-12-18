@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PartCategory {
+  CARTRIDGE // Картридж с тонером
+  DRUM // Фотобарабан
+  FUSER // Печка / термоблок
+  DEVELOPER // Девелопер
+  OTHER
+}
+
+enum PartCondition {
+  NEW // Новая
+  REFILLED // Заправленная
+  USED // Б/у, рабочая
+}
+
+enum PartStatus {
+  ON_SHELF // На стеллаже
+  IN_REPAIR_BOX // В коробке, ждёт отправки
+  IN_REPAIR // В ремонте
+  WRITTEN_OFF // Списана
+}
+
+enum TransferType {
+  TO_REPAIR // Отправка в ремонт
+  FROM_REPAIR // Поступление из ремонта
+  WRITE_OFF // Списание
+  ADJUST // Ручная корректировка
+}
+
+enum UserRole {
+  ADMIN
+  VIEWER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  role         UserRole @default(ADMIN)
+  createdAt    DateTime @default(now())
+}
+
+model PartModel {
+  id             String       @id @default(cuid())
+  name           String
+  category       PartCategory
+  vendor         String?
+  compatibleWith String?
+  notes          String?
+  items          PartItem[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  // Индексы ускоряют фильтрацию моделей по категории и производителю.
+  @@index([category])
+  @@index([vendor])
+}
+
+model PartItem {
+  id            String         @id @default(cuid())
+  modelId       String
+  model         PartModel      @relation(fields: [modelId], references: [id], onDelete: Restrict)
+  condition     PartCondition  @default(REFILLED)
+  status        PartStatus     @default(ON_SHELF)
+  serialNumber  String?
+  location      String?
+  notes         String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  movements     Movement[]
+  transferLines TransferLine[]
+
+  // Индексы ускоряют поиск комплектующих по статусу и модели.
+  @@index([status])
+  @@index([modelId])
+  @@index([status, modelId])
+}
+
+model Transfer {
+  id             String         @id @default(cuid())
+  type           TransferType
+  occurredAt     DateTime       @default(now())
+  driverName     String?
+  contractor     String?
+  documentNumber String?
+  notes          String?
+  lines          TransferLine[]
+  createdBy      String?
+  createdAt      DateTime       @default(now())
+
+  // Индексы ускоряют фильтрацию операций по типу и дате.
+  @@index([type])
+  @@index([occurredAt])
+}
+
+model TransferLine {
+  id         String   @id @default(cuid())
+  transferId String
+  transfer   Transfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  itemId     String
+  item       PartItem @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  // Снимки сохраняют характеристики комплектующего на момент операции.
+  // Они не меняются при последующем переименовании или изменении модели.
+  snapshotModelName String
+  snapshotCategory  PartCategory
+  snapshotCondition PartCondition
+
+  // Индексы ускоряют получение строк операции и историю операций комплектующего.
+  @@index([transferId])
+  @@index([itemId])
+}
+
+model Movement {
+  id         String      @id @default(cuid())
+  itemId     String
+  item       PartItem    @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  fromStatus PartStatus?
+  toStatus   PartStatus
+  reason     String?
+  transferId String?
+  createdBy  String?
+  createdAt  DateTime    @default(now())
+
+  // Индексы ускоряют получение истории перемещений и поиск по статусам.
+  @@index([itemId])
+  @@index([createdAt])
+  @@index([toStatus])
+}
