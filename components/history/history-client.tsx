@@ -181,7 +181,7 @@ export function HistoryClient({
           id="history-model"
           value={modelValue}
           onChange={(event) => setModelValue(event.target.value)}
-          className="h-9 max-w-[220px] rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+          className="h-9 max-w-55 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
         >
           <option value="">Все модели</option>
 
@@ -267,7 +267,7 @@ export function HistoryClient({
 
       {/* Пустое состояние */}
       {movements.length === 0 ? (
-        <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-zinc-200 bg-white px-4 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex min-h-70 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-200 bg-white px-4 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
           {hasActiveFilters ? (
             <>
               <SearchX className="mb-4 size-10 text-muted-foreground" />
@@ -339,7 +339,7 @@ export function HistoryClient({
                         {formatDateTime(movement.createdAt)}
                       </td>
 
-                      <td className="max-w-[260px] px-4 py-3">
+                      <td className="max-w-65 px-4 py-3">
                         <p
                           className="truncate font-medium"
                           title={movement.item.model.name}
@@ -381,7 +381,7 @@ export function HistoryClient({
                       </td>
 
                       <td
-                        className="max-w-[220px] px-4 py-3 text-xs text-muted-foreground"
+                        className="max-w-55 px-4 py-3 text-xs text-muted-foreground"
                         title={movement.reason ?? undefined}
                       >
                         {movement.reason

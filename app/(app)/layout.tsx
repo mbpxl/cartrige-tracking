@@ -41,7 +41,9 @@ export default function AppLayout({
 }>) {
   return (
     <div className="flex min-h-screen bg-zinc-50 dark:bg-zinc-950 print:block print:bg-white dark:print:bg-white">
-      <Sidebar />
+      <Suspense fallback={<div className="w-60 border-r border-zinc-200 dark:border-zinc-800 hidden md:block" />}>
+        <Sidebar />
+      </Suspense>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Suspense

@@ -796,7 +796,7 @@ export function InventoryClient({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="min-w-0 break-words text-sm font-semibold">
+                    <p className="min-w-0 wrap-break-word text-sm font-semibold">
                       {item.model.name}
                     </p>
 
@@ -825,7 +825,7 @@ export function InventoryClient({
                   {item.location && (
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
                       <MapPin className="size-3.5 shrink-0" />
-                      <span className="break-words">
+                      <span className="wrap-break-word">
                         {item.location}
                       </span>
                     </p>

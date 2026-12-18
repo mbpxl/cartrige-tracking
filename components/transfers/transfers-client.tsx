@@ -192,7 +192,7 @@ export function TransfersClient({
             aria-label="Контрагент"
             value={contractorValue}
             onChange={(event) => setContractorValue(event.target.value)}
-            className="max-w-[180px]"
+            className="max-w-45"
           />
 
           <Input
@@ -200,7 +200,7 @@ export function TransfersClient({
             aria-label="Поиск актов"
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
-            className="max-w-[220px]"
+            className="max-w-55"
           />
 
           <Button type="submit" size="sm">
@@ -271,7 +271,7 @@ export function TransfersClient({
 
       {/* Пустое состояние */}
       {transfers.length === 0 ? (
-        <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-zinc-200 bg-white px-4 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex min-h-70 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-200 bg-white px-4 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
           {hasActiveFilters ? (
             <>
               <SearchX className="mb-4 size-10 text-muted-foreground" />
@@ -379,7 +379,7 @@ export function TransfersClient({
                       </td>
 
                       <td
-                        className="max-w-[200px] truncate px-4 py-3"
+                        className="max-w-50 truncate px-4 py-3"
                         title={transfer.contractor ?? undefined}
                       >
                         {transfer.contractor ?? (
