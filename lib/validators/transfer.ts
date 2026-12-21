@@ -52,17 +52,6 @@ export const createTransferSchema = z
       .min(1, "Выберите хотя бы одну позицию"),
   })
   .superRefine((data, ctx) => {
-    // Для актов отправки и поступления из ремонта нужен водитель.
-    if (
-      (data.type === "TO_REPAIR" || data.type === "FROM_REPAIR") &&
-      !data.driverName
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["driverName"],
-        message: "Укажите ФИО водителя",
-      });
-    }
 
     // Одна и та же единица не должна повторяться в одном акте.
     const uniqueItemIds = new Set(data.itemIds);
